@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration Assistant | Course Eligibility and Guidance</title>
+  <meta name="description" content="Check if you're eligible for a course and get guidance on course registration.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <span class="brand">Registration Assistant</span>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="intro">
+      <h1>Course registration, made clear</h1>
+      <p>Check whether you can take a course, and get answers to common registration questions.</p>
+    </section>
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab active" data-tab="eligibility" role="tab">Eligibility check</button>
+      <button type="button" class="tab" data-tab="guidance" role="tab">Registration guidance</button>
+    </div>
+
+    <!-- Eligibility checker -->
+    <section class="panel" id="tab-eligibility">
+      <form id="eligibility-form" autocomplete="off">
+
+        <label class="field-label" for="course">Course you want to register for</label>
+        <select id="course" required></select>
+
+        <label class="field-label" for="completed">Courses you have completed <span>(codes, comma separated, or leave empty)</span></label>
+        <input type="text" id="completed" placeholder="e.g. CS101, MA101">
+
+        <div class="row">
+          <div class="col">
+            <label class="field-label" for="credits-done">Credits completed so far</label>
+            <input type="number" id="credits-done" min="0" max="200" value="0">
+          </div>
+          <div class="col">
+            <label class="field-label" for="credits-now">Credits already registered this semester</label>
+            <input type="number" id="credits-now" min="0" max="40" value="0">
+          </div>
+        </div>
+
+        <button type="submit" class="primary-btn">Check eligibility</button>
+        <p id="form-error" class="form-error" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="eligibility-result" class="results" hidden>
+      <div id="verdict" class="verdict"></div>
+      <h2>Details</h2>
+      <ul id="reasons" class="reasons"></ul>
+      <button type="button" id="again-btn" class="secondary-btn">Check another course</button>
+    </section>
+
+    <!-- Guidance chat -->
+    <section class="panel" id="tab-guidance" hidden>
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <div id="suggestions" class="suggestions"></div>
+      <form id="chat-form" class="chat-form" autocomplete="off">
+        <input type="text" id="chat-input" placeholder="Ask about registration, e.g. how do I drop a course?" maxlength="300" aria-label="Your question">
+        <button type="submit" class="send-btn">Send</button>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>This tool gives general guidance. Confirm final decisions with the registrar.</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
